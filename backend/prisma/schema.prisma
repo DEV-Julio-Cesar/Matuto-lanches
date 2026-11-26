@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  passwordHash String
+  role String
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+model Product {
+  id String @id @default(uuid())
+  name String
+  category String
+  description String @default("")
+  price Int
+  stock Int @default(0)
+  available Boolean @default(true)
+  updatedAt DateTime @updatedAt
+}
+model Tab {
+  id String @id @default(uuid())
+  number Int @unique
+  type String
+  tableNumber Int?
+  customerName String
+  status String @default("aberta")
+  service Boolean @default(false)
+  discount Int @default(0)
+  discountReason String @default("")
+  createdAt DateTime @default(now())
+  closedAt DateTime?
+  items OrderItem[]
+  payments Payment[]
+}
+model OrderItem {
+  id String @id @default(uuid())
+  tabId String
+  tab Tab @relation(fields:[tabId],references:[id])
+  productId String
+  name String
+  quantity Int
+  unitPrice Int
+  additions Json
+  removals Json
+  note String @default("")
+  authorId String
+  authorName String
+  status String @default("enviado")
+  createdAt DateTime @default(now())
+}
+model Payment {
+  id String @id @default(uuid())
+  tabId String
+  tab Tab @relation(fields:[tabId],references:[id])
+  amount Int
+  method String
+  authorId String
+  authorName String
+  cashSessionId String
+  createdAt DateTime @default(now())
+  debt Debt?
+}
+model Customer {
+  id String @id @default(uuid())
+  name String
+  phone String
+  createdAt DateTime @default(now())
+  debts Debt[]
+}
+model Debt {
+  id String @id @default(uuid())
+  customerId String
+  customer Customer @relation(fields:[customerId],references:[id])
+  paymentId String @unique
+  payment Payment @relation(fields:[paymentId],references:[id])
+  amount Int
+  paid Int @default(0)
+  dueAt DateTime?
+  authorizedBy String
+  createdAt DateTime @default(now())
+}
+model CashSession {
+  id String @id @default(uuid())
+  openedBy String
+  opening Int
+  closing Int?
+  expected Int?
+  openedAt DateTime @default(now())
+  closedAt DateTime?
+}
+model CashMovement {
+  id String @id @default(uuid())
+  sessionId String
+  amount Int
+  type String
+  method String @default("dinheiro")
+  reason String
+  authorId String
+  authorName String
+  createdAt DateTime @default(now())
+}
+model Operation {
+  id String @id
+  authorId String
+  kind String
+  fingerprint String
+  result Json
+  createdAt DateTime @default(now())
+}
+model Audit {
+  id String @id @default(uuid())
+  authorId String
+  action String
+  entityId String
+  detail Json
+  createdAt DateTime @default(now())
+}
+model ReplicaState {
+  id String @id
+  version Int @default(0)
+  updatedAt DateTime @updatedAt
+}

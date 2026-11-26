@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.jks
+**/*.keystore
+**/signing.properties
+**/credentials.json
+**/.tools/
+**/.gradle/
+**/backups/
+**/artifacts/

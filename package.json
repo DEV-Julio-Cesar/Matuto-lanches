@@ -1,0 +1,38 @@
+{
+  "name": "matuto-lanches",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "web",
+    "packages/core"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"npm run dev -w backend\" \"npm run dev -w web\"",
+    "setup": "npm run db:generate -w backend && npm run db:push -w backend && npm run seed -w backend",
+    "build": "npm run build -w packages/core && npm run build -w backend && npm run build -w web",
+    "test": "tsx --test packages/core/src/*.test.ts backend/src/*.test.ts",
+    "check": "npm run check --workspaces --if-present",
+    "start": "npm run start -w backend",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.15.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.0",
+    "effect": "^3.20.0",
+    "minimatch": "^11.0.1"
+  }
+}

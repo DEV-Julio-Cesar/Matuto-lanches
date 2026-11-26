@@ -1,0 +1,28 @@
+# Nuvem de CONSULTA. O servidor da loja continua sendo a autoridade de escrita.
+services:
+  - type: web
+    name: matuto-lanches
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run db:generate -w backend && npm run build
+    startCommand: npm run db:migrate -w backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.20.0
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: replica
+      - key: DB_PROVIDER
+        value: postgresql
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SYNC_TOKEN
+        sync: false
+      - key: STORE_ID
+        value: matuto-principal
+      - key: WEB_ORIGIN
+        sync: false

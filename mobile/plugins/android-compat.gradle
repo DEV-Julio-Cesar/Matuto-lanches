@@ -1,0 +1,15 @@
+// MATUTO_ANDROID_COMPAT: compatibilidade dos módulos com AGP 9 e CMake no Windows.
+subprojects { subproject ->
+    subproject.plugins.withId('com.android.library') {
+        def androidExtension = subproject.extensions.getByName('android')
+        if (subproject.name == 'react-native-bluetooth-classic') {
+            // O módulo usa BuildConfig.DEBUG; AGP atual não gera a classe por padrão.
+            androidExtension.buildFeatures.buildConfig = true
+        }
+        if (subproject.name == 'expo-modules-core' && System.getProperty('os.name').toLowerCase().contains('windows')) {
+            // A configuração é acompanhada pelo Gradle. Evita ciclo de regeneração
+            // do Ninja/CMake 3.22 nos arquivos prefab opcionais do SDK atual.
+            androidExtension.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_SUPPRESS_REGENERATION=ON')
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Matuto-Lanches",
+    "slug": "matuto-lanches",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "br.com.matuto.atendimento",
+      "permissions": [
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_SCAN",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "usesCleartextTraffic": true,
+      "versionCode": 1
+    },
+    "plugins": ["expo-sqlite", "expo-secure-store", "./plugins/withMatutoAndroid.cjs"],
+    "extra": {
+      "stage": "development",
+      "eas": {
+        "projectId": "df782bdb-8aed-4ee0-bd22-c5e601e6dd56"
+      }
+    },
+    "owner": "dev-julio-cesar",
+    "runtimeVersion": "exposdk:58.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/df782bdb-8aed-4ee0-bd22-c5e601e6dd56"
+    }
+  }
+}

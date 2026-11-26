@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+**/dist
+**/package-lock.json
+**/.expo
+**/runtime.prisma
+**/schema.prisma
+artifacts
+.tools
+.gradle
+mobile/android
+backups
+c_rebro_do_projeto_gastromobile_os.md
